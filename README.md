@@ -12,6 +12,7 @@
 
 ## フォルダ構成
 
+
 - `src/auto_mobile/`: Python パッケージ本体（あなたのコード置き場）
 - `tests/`: pytest のテスト置き場
 - `config/`: capabilities など設定の雛形
