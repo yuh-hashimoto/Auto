@@ -1,0 +1,36 @@
+name: Bug report
+description: 不具合報告（自動化の失敗、Flaky、環境差など）
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: 何が起きたか
+      description: 期待結果と実際の結果を簡潔に書いてください。
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: 再現手順
+      description: できるだけ最小の再現手順（コマンド、テスト名、前提）を書いてください。
+      placeholder: |
+        1. .\.venv\Scripts\Activate.ps1
+        2. pytest -q tests/test_xxx.py::test_yyy
+    validations:
+      required: true
+  - type: textarea
+    id: env
+    attributes:
+      label: 環境
+      description: OS / Python / Appium / 端末（実機/エミュ）/ アプリバージョン等
+    validations:
+      required: false
+  - type: textarea
+    id: logs
+    attributes:
+      label: ログ/スクショ
+      description: 可能であれば関連ログやスクショの情報を書いてください（機密は伏せる）。
+    validations:
+      required: false

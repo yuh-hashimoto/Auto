@@ -1,0 +1,10 @@
+README.md
+pyproject.toml
+src/auto_mobile/__init__.py
+src/auto_mobile/settings.py
+src/auto_mobile.egg-info/PKG-INFO
+src/auto_mobile.egg-info/SOURCES.txt
+src/auto_mobile.egg-info/dependency_links.txt
+src/auto_mobile.egg-info/requires.txt
+src/auto_mobile.egg-info/top_level.txt
+tests/test_smoke.py

@@ -1,0 +1,33 @@
+name: Feature request
+description: 改善・追加要望（自動化対象追加、レポート、CIなど）
+title: "[Feature] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: goal
+    attributes:
+      label: 目的
+      description: 何のために必要か（背景/狙い）を書いてください。
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: 対象/スコープ
+      description: どこまでやるか、どこから先はやらないか。
+    validations:
+      required: false
+  - type: textarea
+    id: done
+    attributes:
+      label: 完了条件
+      description: どうなったらDoneか（例: テストが追加され、pytestが通る、など）
+    validations:
+      required: false
+  - type: textarea
+    id: notes
+    attributes:
+      label: 補足
+      description: 参考リンク、スクショ、案など。
+    validations:
+      required: false

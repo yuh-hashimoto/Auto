@@ -1,0 +1,66 @@
+Metadata-Version: 2.4
+Name: auto-mobile
+Version: 0.1.0
+Summary: Appium + Python mobile automation template
+Author: Your Name
+License: MIT
+Requires-Python: >=3.10
+Description-Content-Type: text/markdown
+Requires-Dist: Appium-Python-Client>=4.0.0
+Requires-Dist: selenium>=4.18.0
+Requires-Dist: python-dotenv>=1.0.0
+Provides-Extra: dev
+Requires-Dist: pytest>=8.0.0; extra == "dev"
+Requires-Dist: ruff>=0.6.0; extra == "dev"
+
+# Auto Mobile (Appium + Python) ひな形
+
+このリポジトリは、**Appium＋Python でモバイルアプリ自動化**を始めるための Git 管理用ひな形です。  
+実際のテストコードやページオブジェクトは、あなたがこの中に追加していく想定です。
+
+## 前提
+
+- Windows 10/11
+- Python 3.11+（推奨）
+- Appium サーバー（Appium 2 系推奨）
+- Android Studio（Android を触る場合）/ Xcode（iOS を触る場合）
+
+## フォルダ構成
+
+- `src/auto_mobile/`: Python パッケージ本体（あなたのコード置き場）
+- `tests/`: pytest のテスト置き場
+- `config/`: capabilities など設定の雛形
+- `scripts/`: セットアップや実行補助スクリプト
+
+## セットアップ（Windows / PowerShell）
+
+```powershell
+.\scripts\bootstrap.ps1
+```
+
+うまくいかない場合は手動でもOKです。
+
+```powershell
+py -m venv .venv   # ない場合は python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -U pip
+pip install -e .[dev]
+```
+
+## 実行（例）
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+pytest -q
+```
+
+## 設定（例）
+
+- `config/capabilities.example.json` をコピーして `config/capabilities.json` を作り、端末やアプリに合わせて編集してください。
+- `.env.example` をコピーして `.env` を作り、Appium の URL などを設定できます（`.env` は Git 管理しません）。
+
+## 次にやると良いこと
+
+- Appium の接続（Android/iOS）を1回通す
+- `driver` 生成（Remote URL、capabilities）を `src/auto_mobile/` に実装
+- Page Object を追加してテストを増やす
