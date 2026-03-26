@@ -16,6 +16,7 @@
 - `02_basic_design/`: 基本設計（全体構成、責務分割、データ/設定方針、例外方針、テスト方針など）
 - `03_detail_design/`: 詳細設計（具体的なクラス/モジュール構成、ページ構成、API、命名、規約など）
 - `adr/`: ADR（Architecture Decision Record：重要な設計判断のメモ）
+- `DailyReport/`: 日報（作業記録）
 
 ## テンプレート
 
@@ -30,6 +31,10 @@
 - 手作業セットアップ: `guides/MANUAL_SETUP.md`
 - 既存コード取り込み: `guides/INTEGRATING_EXISTING_CODE.md`
 - Git運用（PR運用）: `guides/GIT_WORKFLOW.md`
+
+## 日報
+
+- `DailyReport/INDEX.md`
 
 ## ADR（adr/）の書き方（最低限）
 
