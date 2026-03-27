@@ -6,7 +6,8 @@
   2. run() 内に操作手順を記述する
   3. MainRunner.py に import して呼び出す
 """
-from auto_mobile import driver_setup, actions
+
+from auto_mobile import actions, driver_setup
 
 
 # =========================

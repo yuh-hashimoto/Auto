@@ -1,11 +1,11 @@
 """
 MainRunner.py - 全シナリオを順番に実行するエントリーポイント
 """
+
 from auto_mobile import driver_setup
-from tests import main_uploadsign, main_upload
+from tests import main_upload, main_uploadsign
 
 if __name__ == "__main__":
-
     # =========================
     # main_uploadsign 実行
     # =========================

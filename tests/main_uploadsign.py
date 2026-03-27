@@ -1,7 +1,8 @@
 """
 main_uploadsign.py - サインイン + ファイルアップロード シナリオ
 """
-from auto_mobile import driver_setup, actions
+
+from auto_mobile import actions, driver_setup
 
 
 def run(driver):

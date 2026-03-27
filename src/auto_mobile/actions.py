@@ -1,17 +1,18 @@
 """
 actions.py - 再利用可能なAppiumアクション関数とExcelベースのロケーター管理
 """
-import os
+
 import inspect
+import os
 import time
 from datetime import datetime
 
-from appium.webdriver.common.appiumby import AppiumBy
-from selenium.webdriver.support.ui import WebDriverWait
-from selenium.webdriver.support import expected_conditions as EC
-from selenium.common.exceptions import TimeoutException, NoSuchElementException
 import win32com.client as win32
+from appium.webdriver.common.appiumby import AppiumBy
 from openpyxl import load_workbook
+from selenium.common.exceptions import NoSuchElementException, TimeoutException
+from selenium.webdriver.support import expected_conditions as EC
+from selenium.webdriver.support.ui import WebDriverWait
 
 # =========================
 # Locator Excel
@@ -139,7 +140,9 @@ def tap_step(driver, locator_key: str, max_scroll: int = 10, timeout: int = 20, 
         by, value = get_locator(locator_key, name=name) if name else get_locator(locator_key)
         for _ in range(max_scroll):
             try:
-                WebDriverWait(driver, timeout).until(EC.element_to_be_clickable((by, value))).click()
+                WebDriverWait(driver, timeout).until(
+                    EC.element_to_be_clickable((by, value))
+                ).click()
                 return
             except TimeoutException:
                 try:
@@ -157,14 +160,18 @@ def tap_step(driver, locator_key: str, max_scroll: int = 10, timeout: int = 20, 
 # =========================
 # タップ（長め待機）
 # =========================
-def tap_step_long(driver, locator_key: str, max_scroll: int = 10, timeout: int = 30, name=None) -> bool:
+def tap_step_long(
+    driver, locator_key: str, max_scroll: int = 10, timeout: int = 30, name=None
+) -> bool:
     time.sleep(2)
 
     def func():
         by, value = get_locator(locator_key, name=name) if name else get_locator(locator_key)
         for _ in range(max_scroll):
             try:
-                WebDriverWait(driver, timeout).until(EC.element_to_be_clickable((by, value))).click()
+                WebDriverWait(driver, timeout).until(
+                    EC.element_to_be_clickable((by, value))
+                ).click()
                 return
             except TimeoutException:
                 try:
@@ -182,13 +189,17 @@ def tap_step_long(driver, locator_key: str, max_scroll: int = 10, timeout: int =
 # =========================
 # 長押し
 # =========================
-def long_tap_step(driver, locator_key: str, duration: int = 2000, timeout: int = 15, name=None) -> bool:
+def long_tap_step(
+    driver, locator_key: str, duration: int = 2000, timeout: int = 15, name=None
+) -> bool:
     time.sleep(2)
 
     def func():
         by, value = get_locator(locator_key, name=name) if name else get_locator(locator_key)
         element = WebDriverWait(driver, timeout).until(EC.element_to_be_clickable((by, value)))
-        driver.execute_script("mobile: longClickGesture", {"elementId": element.id, "duration": duration})
+        driver.execute_script(
+            "mobile: longClickGesture", {"elementId": element.id, "duration": duration}
+        )
 
     return step(driver, f"{locator_key}を長押し", func, "long_tap")
 

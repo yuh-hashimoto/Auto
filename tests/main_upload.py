@@ -1,7 +1,8 @@
 """
 main_upload.py - ファイルアップロード シナリオ（サインイン済み前提）
 """
-from auto_mobile import driver_setup, actions
+
+from auto_mobile import actions, driver_setup
 
 
 def run(driver):
@@ -19,7 +20,9 @@ def run(driver):
     actions.tap_step(driver, "OnePlayPage.UPLOAD")
     actions.tap_step(driver, "SelectUploadDestinationPage.FOLDER", name=folder_name)
     actions.tap_step(driver, "SelectUploadDestinationPage.OK")
-    actions.verify_element_present(driver, "UploadProgressPage.UPLOADED_ITEM", name=file_name_extension)
+    actions.verify_element_present(
+        driver, "UploadProgressPage.UPLOADED_ITEM", name=file_name_extension
+    )
     actions.verify_element_present(driver, "UploadProgressPage.SUCCESS_ICON")
 
 
