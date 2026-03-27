@@ -1,73 +1,87 @@
-# Auto Mobile (Appium + Python) ひな形
+# Auto Mobile (Appium + Python)
 
-このリポジトリは、**Appium＋Python でモバイルアプリ自動化**を始めるための Git 管理用ひな形です。  
-実際のテストコードやページオブジェクトは、あなたがこの中に追加していく想定です。
-
-## 前提
-
-- Windows 10/11
-- Python 3.11+（推奨）
-- Appium サーバー（Appium 2 系推奨）
-- Android Studio（Android を触る場合）/ Xcode（iOS を触る場合）
+Sony IPS Portal App を対象とした Android 自動化テストプロジェクトです。
+Appium + Python + Excel ベースのロケーター管理でシナリオを実行します。
 
 ## フォルダ構成
 
-- `src/auto_mobile/`: Python パッケージ本体（あなたのコード置き場）
-- `tests/`: pytest のテスト置き場
-- `config/`: capabilities など設定の雛形
-- `scripts/`: セットアップや実行補助スクリプト
-
-## セットアップ（Windows / PowerShell）
-
-```powershell
-.\scripts\bootstrap.ps1
+```
+Auto/
+├── src/auto_mobile/          # コアライブラリ
+│   ├── driver_setup.py       # Appiumドライバー初期化
+│   ├── actions.py            # アクション関数 + Excelロケーター管理
+│   └── settings.py           # 設定ローダー
+├── tests/                    # シナリオスクリプト
+│   ├── main_uploadsign.py    # サインイン + アップロード
+│   └── main_upload.py        # アップロードのみ
+├── templates/
+│   └── モジュールテンプレ.py  # 新規シナリオ作成用テンプレート
+├── data/                     # Excelファイル置き場（Git管理外）
+│   ├── LocatorList.xlsx      # ロケーター定義（要配置）
+│   └── テスト結果.xlsm       # テスト結果記録（要配置）
+├── config/
+│   └── capabilities.example.json
+├── MainRunner.py             # 全シナリオ一括実行
+├── .env.example              # 環境変数テンプレート
+└── pyproject.toml
 ```
 
-うまくいかない場合は手動でもOKです。
+## セットアップ
 
 ```powershell
-py -m venv .venv   # ない場合は python -m venv .venv
+py -m venv .venv
 .\.venv\Scripts\Activate.ps1
-python -m pip install -U pip
 pip install -e .[dev]
 ```
 
-## 実行（例）
+## 設定
+
+`.env.example` をコピーして `.env` を作成し、環境に合わせて編集してください。
 
 ```powershell
-.\.venv\Scripts\Activate.ps1
-pytest -q
+Copy-Item .env.example .env
 ```
 
-## 設定（例）
+主な設定項目:
 
-- `config/capabilities.example.json` をコピーして `config/capabilities.json` を作り、端末やアプリに合わせて編集してください。
-- `.env.example` をコピーして `.env` を作り、Appium の URL などを設定できます（`.env` は Git 管理しません）。
+| 変数 | 説明 |
+|------|------|
+| `APPIUM_REMOTE_URL` | AppiumサーバーのURL |
+| `DEVICE_NAME` | 接続するAndroidデバイス名 |
+| `APP_PACKAGE` | 対象アプリのパッケージ名 |
+| `APP_ACTIVITY` | 起動アクティビティ名 |
+| `LOCATOR_FILE` | LocatorList.xlsx のパス |
+| `RESULT_FILE` | テスト結果.xlsm のパス |
 
-## 既存コードを組み込む（移植）ときの考え方
+## Excelファイルの配置
 
-既に作成済みのコードをこのひな形へ入れるときは、次のルールで整理すると安全です。
+`data/` フォルダに以下を配置してください（Git管理外）:
 
-- **テスト**: `tests/` に入れる（`test_*.py` など）
-- **共通処理（driver生成、待機、ユーティリティ、Page Object など）**: `src/auto_mobile/` に入れる
-- **環境依存の値（URL、認証、capabilities）**: `.env` と `config/capabilities.json` に寄せる（Git管理しない）
-- **import**: できるだけ `import auto_mobile...` の形に統一する
+- `LocatorList.xlsx` : ロケーター定義（列: page, locator_id, by, value）
+- `テスト結果.xlsm` : テスト結果記録用（マクロ入り）
 
-詳細手順は `docs/guides/INTEGRATING_EXISTING_CODE.md` を参照してください。
+## 実行
 
-## ドキュメント（要求分析〜設計）を一緒に管理したい場合
+```powershell
+# 全シナリオ実行
+python MainRunner.py
 
-要求分析 / 要件定義 / 基本設計 / 詳細設計などを **このリポジトリ内で管理**する場合は、`docs/` 配下に置くのがおすすめです。  
-ひな形として `docs/INDEX.md` とフォルダを用意しています。
+# 個別シナリオ実行
+python tests/main_uploadsign.py
+python tests/main_upload.py
+```
 
-## Git運用（将来のPull Request）
+## 新しいシナリオの追加
 
-- Gitの最低限ルール: `docs/guides/GIT_WORKFLOW.md`
-- 変更参加の手順: `.github/CONTRIBUTING.md`
-- PR/Issueのテンプレ: `.github/` 配下
+1. `templates/モジュールテンプレ.py` を `tests/main_<名前>.py` にコピー
+2. `run()` 内に操作手順を記述
+3. `MainRunner.py` に import して呼び出しを追加
 
-## 次にやると良いこと
+## 前提条件
 
-- Appium の接続（Android/iOS）を1回通す
-- `driver` 生成（Remote URL、capabilities）を `src/auto_mobile/` に実装
-- Page Object を追加してテストを増やす
+- Windows 10/11
+- Python 3.10+
+- Appium Server 2.x（`localhost:4723`）
+- Android デバイスまたはエミュレーター
+- Sony IPS Portal App インストール済み
+- Microsoft Excel（テスト結果書き込みに使用）

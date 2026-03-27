@@ -14,6 +14,8 @@ dependencies = [
   "Appium-Python-Client>=4.0.0",
   "selenium>=4.18.0",
   "python-dotenv>=1.0.0",
+  "openpyxl>=3.1.0",
+  "pywin32>=306",
 ]
 
 [project.optional-dependencies]

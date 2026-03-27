@@ -17,6 +17,11 @@ allure-report/
 screenshots/
 videos/
 
+# データファイル（ロケーターExcel・テスト結果Excel）はGit管理しない
+data/*.xlsx
+data/*.xlsm
+!data/.gitkeep
+
 # Environment / secrets
 .env
 .env.*
